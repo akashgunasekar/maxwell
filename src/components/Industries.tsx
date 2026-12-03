@@ -39,7 +39,7 @@ export default function Industries({ showHeading = true }: { showHeading?: boole
                   {ind.name}
                 </h3>
 
-                <p className="mt-2 text-xs text-slate-600 leading-relaxed font-normal">
+                <p className="mt-2 text-slate-600 leading-relaxed font-normal text-base">
                   {ind.shortDescription}
                 </p>
 

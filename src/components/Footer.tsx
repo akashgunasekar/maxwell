@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Phone, Mail, MapPin, Globe, FileDown, ShieldCheck, ArrowUpRight } from "lucide-react";
+import { Phone, Mail, MapPin, Globe, ShieldCheck, ArrowUpRight } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site";
 import { CATEGORIES } from "@/data/categories";
 
@@ -28,20 +28,11 @@ export default function Footer() {
             <p className="text-sm font-semibold uppercase tracking-wider text-sky-800">
               Powering a Cleaner, Smarter Kitchen
             </p>
-            <p className="max-w-sm text-sm text-slate-600 leading-relaxed">
+            <p className="max-w-sm text-slate-600 leading-relaxed text-base">
               Maxwell Induction is an established commercial induction equipment manufacturer engineering professional cooking, boiling, frying, and steaming solutions with 90% thermal efficiency and flame-free reliability.
             </p>
 
             <div className="pt-2">
-              <a
-                href={SITE_CONFIG.catalogPdfUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-sky-300 bg-sky-50 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-sky-800 hover:bg-sky-100 transition shadow-sm"
-              >
-                <FileDown className="h-4 w-4 text-sky-700" />
-                <span>Download Product Catalogue (PDF)</span>
-              </a>
             </div>
 
             <div className="flex items-center gap-2 text-xs font-medium text-slate-500 pt-2">
@@ -154,7 +145,7 @@ export default function Footer() {
               <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
                 Part of Maxwell Group
               </p>
-              <p className="text-xs text-slate-600 mt-0.5">
+              <p className="text-slate-600 mt-0.5 text-base leading-relaxed">
                 Integrated Commercial Kitchen & Food Processing Engineering
               </p>
             </div>
@@ -179,8 +170,16 @@ export default function Footer() {
 
       {/* Bottom Copyright */}
       <div className="border-t border-slate-200 bg-slate-100 py-5 text-center text-xs text-slate-500">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 sm:flex-row sm:px-6 lg:px-8">
-          <p>© {currentYear} Maxwell Induction. All Rights Reserved. Commercial Induction Cooking Technology.</p>
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 sm:px-6 lg:flex-row lg:px-8">
+          <div className="flex flex-col items-center gap-1 lg:flex-row lg:gap-3 lg:text-left">
+            <p>© {currentYear} Maxwell Induction. All Rights Reserved. Commercial Induction Cooking Technology.</p>
+            <p className="whitespace-nowrap lg:border-l lg:border-slate-300 lg:pl-3">
+              Developed by{" "}
+              <a href="https://taigrow.in/" className="font-semibold text-brand-blue underline underline-offset-2 hover:text-brand-blue-hover">
+                Taigrow
+              </a>
+            </p>
+          </div>
           <p className="text-slate-600 font-medium">Powering a Cleaner, Smarter Kitchen</p>
         </div>
       </div>

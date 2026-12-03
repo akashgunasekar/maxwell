@@ -1,32 +1,40 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, ChevronLeft, ChevronRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, ClipboardList, Wrench, Headset } from "lucide-react";
 import { useQuote } from "@/context/QuoteContext";
 
 const SLIDES = [
   {
     src: "/images/hero_commercial_kitchen.jpg",
     alt: "Professional commercial kitchen with chefs cooking under a stainless steel exhaust hood",
-    label: "Commercial Kitchens",
   },
   {
     src: "/images/ind_hotel_restaurant.jpg",
     alt: "Chefs plating dishes in a hotel and restaurant kitchen",
-    label: "Hotels & Restaurants",
   },
   {
     src: "/images/ind_catering_banquet.jpg",
     alt: "Large catering and banquet kitchen with chefs plating meals",
-    label: "Caterers & Banquet Halls",
   },
   {
     src: "/images/ind_industrial_central.jpg",
     alt: "Industrial central kitchen with bulk cooking equipment",
-    label: "Industrial & Central Kitchens",
   },
+];
+
+const SERVICES = [
+  { label: "Induction Kitchen Planning", icon: ClipboardList },
+  { label: "Equipment & Commissioning", icon: Wrench },
+  { label: "Long-Term Technical Support", icon: Headset },
+];
+
+const RANGES = [
+  { title: "Everyday Cooking", desc: "Flat ranges, frying pans & hot plates" },
+  { title: "Bulk Cooking", desc: "Bratt pans, boiling pans & steamers" },
+  { title: "Tabletop & Buffet", desc: "Countertop cooking & service" },
 ];
 
 const SLIDE_INTERVAL_MS = 6000;
@@ -34,159 +42,110 @@ const SLIDE_INTERVAL_MS = 6000;
 export default function Hero() {
   const { openQuote } = useQuote();
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
-
-  const goTo = useCallback((index: number) => {
-    setActive((index + SLIDES.length) % SLIDES.length);
-  }, []);
 
   useEffect(() => {
-    if (paused) return;
     const timer = setInterval(() => {
       setActive((current) => (current + 1) % SLIDES.length);
     }, SLIDE_INTERVAL_MS);
     return () => clearInterval(timer);
-  }, [paused, active]);
+  }, []);
 
   return (
-    <section
-      className="relative overflow-hidden bg-slate-950 pt-10 pb-24 lg:pt-16 lg:pb-28 border-b border-slate-200"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      aria-roledescription="carousel"
-      aria-label="Maxwell Induction featured kitchens"
-    >
-      {/* Background image slider */}
-      <div className="absolute inset-0" aria-hidden="true">
-        {SLIDES.map((slide, i) => (
-          <div
-            key={slide.src}
-            className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-              i === active ? "opacity-100" : "opacity-0"
-            }`}
-          >
-            <Image
-              src={slide.src}
-              alt={slide.alt}
-              fill
-              priority={i === 0}
-              sizes="100vw"
-              className={`object-cover object-center ${i === active ? "hero-kenburns" : ""}`}
-            />
-          </div>
-        ))}
-        {/* Readability overlays */}
-        <div className="absolute inset-0 bg-linear-to-r from-slate-950/90 via-slate-950/70 to-slate-950/35"></div>
-        <div className="absolute inset-0 bg-linear-to-t from-slate-950/60 via-transparent to-slate-950/20"></div>
-      </div>
-
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-center">
-          {/* Left Column: Heading and CTAs */}
-          <div className="max-w-3xl">
-            {/* Tagline Badge */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-sky-300/40 bg-sky-400/15 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-sky-100 backdrop-blur-sm mb-5">
-              <span className="flex h-2 w-2 rounded-full bg-sky-400 animate-ping"></span>
-              Powering a Cleaner, Smarter Kitchen
-            </div>
-
-            {/* Main H1 */}
-            <h1 className="text-3xl font-extrabold tracking-tight text-white drop-shadow-sm sm:text-5xl lg:text-5xl leading-[1.15]">
-              Commercial Induction Cooking Technology
-            </h1>
-
-            {/* Supporting Heading */}
-            <p className="mt-3 text-lg font-bold text-sky-300 sm:text-xl">
-              The Smart Choice for Modern Kitchens
-            </p>
-
-            {/* Supporting Paragraph */}
-            <p className="mt-4 text-base text-slate-200 sm:text-lg leading-relaxed max-w-2xl">
-              Professional induction solutions for commercial kitchens, designed around efficient cooking, precise temperature control, safer operation and professional kitchen performance.
-            </p>
-
-            {/* Key Brochure Bullet Highlights */}
-            <div className="mt-6 grid grid-cols-2 gap-3 text-xs sm:text-sm font-semibold text-slate-100 max-w-xl">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 text-sky-400 shrink-0" />
-                <span>~90% Thermal Energy Efficiency</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 text-sky-400 shrink-0" />
-                <span>60% Cheaper than LPG</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 text-sky-400 shrink-0" />
-                <span>Zero Open Flame & Cool Kitchen</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 text-sky-400 shrink-0" />
-                <span>12 Months Equipment Warranty</span>
+    <>
+      <section
+        className="relative bg-brand-navy"
+        aria-label="Maxwell Induction commercial induction kitchens"
+      >
+        <div className="grid grid-cols-1 lg:grid-cols-2">
+          {/* Left: copy */}
+          <div className="flex items-center px-4 py-14 sm:px-8 lg:py-20 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pr-12">
+            <div className="max-w-xl">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-sky-200">
+                Chennai <span className="mx-1 text-sky-200/60">/</span> Commercial Induction
+              </p>
+              <h1 className="mt-5 text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[3.4rem]">
+                Commercial Induction Kitchen Equipment
+              </h1>
+              <p className="mt-6 max-w-md text-base leading-relaxed text-slate-200 sm:text-lg">
+                Maxwell Induction manufactures equipment for restaurants, hotels, and central kitchens.
+              </p>
+              <div className="mt-10 flex flex-wrap items-center gap-4">
+                <button
+                  type="button"
+                  onClick={() => openQuote()}
+                  className="inline-flex items-center justify-center rounded-md bg-brand-blue px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-black/20 ring-1 ring-white/10 transition hover:bg-brand-blue-hover active:scale-95"
+                >
+                  Request a Quote
+                </button>
+                <Link
+                  href="/products"
+                  className="group inline-flex items-center justify-center gap-2 rounded-md bg-white px-6 py-3.5 text-sm font-bold text-brand-navy shadow-lg shadow-black/20 transition hover:bg-sky-50 active:scale-95"
+                >
+                  Explore Products
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                </Link>
               </div>
             </div>
-
-            {/* CTAs */}
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Link
-                href="/products"
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-sky-700 px-6 py-3.5 text-sm font-bold uppercase tracking-wider text-white shadow-md transition hover:bg-sky-800 active:scale-95"
-              >
-                <span>Explore Products</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <button
-                onClick={() => openQuote()}
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/40 bg-white/10 px-6 py-3.5 text-sm font-bold uppercase tracking-wider text-white backdrop-blur-sm transition hover:bg-white hover:text-slate-900 active:scale-95"
-              >
-                <span>Request a Quote</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Slider controls */}
-      <div className="absolute bottom-6 left-0 right-0 z-10">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => goTo(active - 1)}
-              aria-label="Previous slide"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white backdrop-blur-sm transition hover:bg-white hover:text-slate-900"
-            >
-              <ChevronLeft className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => goTo(active + 1)}
-              aria-label="Next slide"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white backdrop-blur-sm transition hover:bg-white hover:text-slate-900"
-            >
-              <ChevronRight className="h-4 w-4" />
-            </button>
-            <span className="hidden sm:block text-xs font-bold uppercase tracking-wider text-white/80">
-              {SLIDES[active].label}
-            </span>
           </div>
 
-          <div className="flex items-center gap-2" role="tablist" aria-label="Choose slide">
+          {/* Right: image (crossfade) */}
+          <div className="relative min-h-[280px] sm:min-h-[380px] lg:min-h-[520px]" aria-hidden="true">
             {SLIDES.map((slide, i) => (
-              <button
+              <div
                 key={slide.src}
-                type="button"
-                role="tab"
-                aria-selected={i === active}
-                aria-label={`Go to slide ${i + 1}: ${slide.label}`}
-                onClick={() => goTo(i)}
-                className={`h-2 rounded-full transition-all duration-300 ${
-                  i === active ? "w-8 bg-sky-400" : "w-2 bg-white/50 hover:bg-white/80"
+                className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+                  i === active ? "opacity-100" : "opacity-0"
                 }`}
-              />
+              >
+                <Image
+                  src={slide.src}
+                  alt={slide.alt}
+                  fill
+                  priority={i === 0}
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className="object-cover object-center"
+                />
+              </div>
             ))}
           </div>
         </div>
+      </section>
+
+      {/* Service strip */}
+      <div className="border-b border-sky-100 bg-sky-50">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-3 px-4 py-4 sm:grid-cols-3 sm:px-6 lg:px-8">
+          {SERVICES.map(({ label, icon: Icon }) => (
+            <div key={label} className="flex items-center gap-2 text-sm font-bold text-brand-blue">
+              <Icon className="h-4 w-4 shrink-0" />
+              {label}
+            </div>
+          ))}
+        </div>
       </div>
-    </section>
+
+      {/* Equipment range */}
+      <section className="bg-white py-10" aria-labelledby="equipment-range-heading">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 id="equipment-range-heading" className="text-2xl font-extrabold text-brand-navy sm:text-3xl">
+            Explore the Equipment Range
+          </h2>
+          <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            {RANGES.map((r) => (
+              <Link
+                key={r.title}
+                href="/products"
+                className="group rounded-lg border border-transparent bg-sky-50 p-5 transition hover:-translate-y-0.5 hover:border-sky-200 hover:shadow-md"
+              >
+                <h3 className="flex items-center justify-between text-base font-bold text-brand-navy">
+                  {r.title}
+                  <ArrowRight className="h-4 w-4 text-brand-blue opacity-0 transition group-hover:opacity-100" />
+                </h3>
+                <p className="mt-2 text-slate-600 text-base leading-relaxed">{r.desc}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

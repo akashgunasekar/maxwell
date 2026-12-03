@@ -32,7 +32,7 @@ export default function QuoteModal() {
           <h3 className="mt-2 text-xl font-extrabold text-slate-900">
             Request Equipment Quotation
           </h3>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-slate-600 mt-1 text-base leading-relaxed">
             Receive technical data sheets, electrical guidelines, and direct factory pricing.
           </p>
         </div>

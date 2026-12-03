@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useState, ReactNode } from "react";
+import { useRouter } from "next/navigation";
 
 interface QuoteContextType {
   isOpen: boolean;
@@ -15,11 +16,15 @@ export function QuoteProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState("");
 
+  const router = useRouter();
+
+  // All "Request a Quote" buttons now go to the contact form page,
+  // pre-selecting the product when one is given.
   const openQuote = (productName?: string) => {
     if (productName) {
       setSelectedProduct(productName);
     }
-    setIsOpen(true);
+    router.push(productName ? `/contact?product=${encodeURIComponent(productName)}#quote-form` : "/contact#quote-form");
   };
 
   const closeQuote = () => {

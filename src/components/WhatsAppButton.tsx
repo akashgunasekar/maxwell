@@ -23,7 +23,7 @@ export default function WhatsAppButton() {
         >
           <span className="relative flex h-2.5 w-2.5">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#25D366]"></span>
+            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-whatsapp"></span>
           </span>
           <div className="flex flex-col text-left">
             <span className="text-xs font-extrabold text-slate-800 group-hover/tooltip:text-[#25D366] transition-colors">
@@ -42,10 +42,10 @@ export default function WhatsAppButton() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`Chat with Maxwell Induction on WhatsApp at ${SITE_CONFIG.contact.primaryPhone}`}
-        className="group relative flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_6px_25px_rgba(37,211,102,0.45)] transition-all duration-300 hover:scale-110 hover:bg-[#20ba5a] hover:shadow-[0_10px_35px_rgba(37,211,102,0.6)] active:scale-95 focus:outline-none"
+        className="group relative flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-full bg-whatsapp text-white shadow-[0_6px_25px_rgba(37,211,102,0.45)] transition-all duration-300 hover:scale-110 hover:bg-whatsapp-hover hover:shadow-[0_10px_35px_rgba(37,211,102,0.6)] active:scale-95 focus:outline-none"
       >
         {/* Continuous Ping Radar Aura */}
-        <span className="absolute -inset-1 rounded-full bg-[#25D366]/40 animate-ping pointer-events-none opacity-60" />
+        <span className="absolute -inset-1 rounded-full bg-whatsapp/40 animate-ping pointer-events-none opacity-60" />
 
         {/* Real Official WhatsApp SVG Icon */}
         <svg

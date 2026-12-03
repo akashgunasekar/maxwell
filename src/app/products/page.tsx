@@ -1,14 +1,13 @@
-import React, { Suspense } from "react";
+import { CATEGORIES } from "@/data/categories";
 import type { Metadata } from "next";
 import ProductGrid from "@/components/ProductGrid";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { PRODUCTS } from "@/data/products";
-import { FileDown, Sparkles } from "lucide-react";
-import { SITE_CONFIG } from "@/data/site";
+import { Sparkles } from "lucide-react";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Commercial Induction Kitchen Equipment | Product Catalogue | Maxwell",
+  title: "Product Catalogue",
   description:
     "Explore Maxwell Induction's complete range of 20 commercial induction cooking equipment models: boiling pans, bratt pans, cooktops, hot plates, woks & steamers.",
   path: "/products",
@@ -26,7 +25,14 @@ export const metadata: Metadata = buildPageMetadata({
   ],
 });
 
-function ProductsContent() {
+export default async function ProductsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ category?: string | string[] }>;
+}) {
+  const { category } = await searchParams;
+  const initialCategory = CATEGORIES.find(({ id }) => id === category)?.id ?? "all";
+
   return (
     <div className="w-full bg-slate-50 py-10 lg:py-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -42,35 +48,16 @@ function ProductsContent() {
             <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
               Commercial Induction Kitchen Equipment
             </h1>
-            <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-3xl leading-relaxed">
-              Explore Maxwell Induction&apos;s complete range of commercial induction cooking, heating, frying, steaming and specialized kitchen equipment engineered for heavy-duty food service.
+            <p className="mt-2 text-slate-600 max-w-3xl leading-relaxed text-base">
+              Compare Maxwell commercial induction kitchen equipment by capacity and power to find the best fit for your kitchen. Explore frying pans, flat ranges, hot plates, boiling pans, bratt pans, cooking mixer machines, and steamers.
             </p>
           </div>
 
-          <div className="shrink-0">
-            <a
-              href={SITE_CONFIG.catalogPdfUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-sky-300 bg-white px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-sky-800 hover:bg-sky-50 transition shadow-2xs"
-            >
-              <FileDown className="h-4 w-4 text-sky-700" />
-              <span>Download Full Brochure (PDF)</span>
-            </a>
-          </div>
         </div>
 
         {/* Product Grid with Instant Filter & Search */}
-        <ProductGrid products={PRODUCTS} />
+        <ProductGrid key={initialCategory} products={PRODUCTS} initialCategory={initialCategory} />
       </div>
     </div>
-  );
-}
-
-export default function ProductsPage() {
-  return (
-    <Suspense fallback={<div className="p-12 text-center text-sm text-slate-500">Loading equipment catalogue...</div>}>
-      <ProductsContent />
-    </Suspense>
   );
 }

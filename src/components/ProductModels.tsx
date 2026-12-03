@@ -18,7 +18,7 @@ export default function ProductModels({ models }: ProductModelsProps) {
     <div className="w-full">
       {/* Desktop Professional Table */}
       <div className="hidden md:block overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-xs">
-        <table className="min-w-full divide-y divide-slate-200 text-left text-xs">
+        <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
           <thead className="bg-slate-50 font-bold uppercase tracking-wider text-slate-700">
             <tr>
               <th scope="col" className="px-4 py-3.5">
@@ -131,7 +131,7 @@ export default function ProductModels({ models }: ProductModelsProps) {
               </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-y-2 gap-x-4 text-xs">
+            <div className="grid grid-cols-2 gap-y-2 gap-x-4 text-sm">
               <div>
                 <span className="text-slate-400 block">Power (kW)</span>
                 <span className="font-bold text-slate-900">{m.power}</span>

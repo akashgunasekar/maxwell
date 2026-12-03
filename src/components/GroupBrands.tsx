@@ -64,7 +64,7 @@ export default function GroupBrands() {
           <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
             Part of Maxwell Group
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+          <p className="mt-3 text-slate-600 leading-relaxed text-base">
             Maxwell Group integrates three distinct commercial engineering brands delivering specialized foodservice infrastructure, precision induction systems, and heavy-duty food processing machinery.
           </p>
         </div>
@@ -99,7 +99,7 @@ export default function GroupBrands() {
                   {brand.name}
                 </h3>
 
-                <p className="mt-2 text-xs text-slate-600 leading-relaxed font-normal">
+                <p className="mt-2 text-slate-600 leading-relaxed font-normal text-base">
                   {brand.description}
                 </p>
 

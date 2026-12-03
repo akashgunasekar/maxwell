@@ -143,6 +143,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
       "chinese-wok",
     ],
     keywords: [
+      "Maxwell induction flat range",
       "commercial induction flat range",
       "induction flat range",
       "commercial induction stove",
@@ -152,7 +153,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
 
   "induction-oil-fry-kadai-wok": {
     h1: "Commercial Induction Frying Pan – Oil Fry Kadai Wok, 10–80 L",
-    title: "Commercial Induction Oil Fry Kadai Wok, 10–80 L | Maxwell",
+    title: "Commercial Induction Frying Pan, 10–80 L | Maxwell",
     description:
       "Freestanding commercial induction oil fry kadai wok in 10 L to 80 L and 8–25 kW for snack and catering frying. Thermostatic control, 415 V 3-phase. Get a quote.",
     imageAlt:
@@ -182,6 +183,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
       "commercial-induction-hot-plate",
     ],
     keywords: [
+      "Maxwell induction frying pan",
       "induction frying pan",
       "commercial induction frying pan",
       "induction kadai",
@@ -221,6 +223,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
       "induction-cooktop",
     ],
     keywords: [
+      "Maxwell induction hot plate",
       "induction hot plate",
       "commercial induction hot plate",
       "induction tawa",
@@ -611,6 +614,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
       "induction-cooktop",
     ],
     keywords: [
+      "Maxwell induction boiling pan",
       "induction boiling pan",
       "industrial induction boiling pan",
       "commercial induction boiling pan",
@@ -650,6 +654,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
       "multy-food-steamer",
     ],
     keywords: [
+      "Maxwell induction bratt pan",
       "induction bratt pan",
       "commercial induction bratt pan",
       "tilting braising pan",
@@ -728,6 +733,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
       "cooking-mixer",
     ],
     keywords: [
+      "Maxwell induction steamer",
       "induction steamer",
       "commercial induction steamer",
       "industrial steamer",
@@ -767,9 +773,11 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
       "induction-oil-fry-kadai-wok",
     ],
     keywords: [
+      "Maxwell induction cooking mixer machine",
       "induction cooking mixer machine",
       "cooking mixer machine",
       "Colino cooking mixer machine",
+      "Colino cooking mixer Maxwell",
       "commercial food processing equipment",
     ],
   },

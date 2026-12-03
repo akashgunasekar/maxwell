@@ -46,11 +46,11 @@ export default function ProductCard({ product }: ProductCardProps) {
             </span>
           </div>
 
-          <h3 className="text-base font-bold text-slate-900 group-hover:text-sky-700 transition line-clamp-1">
+          <h3 className="text-base font-bold text-slate-900 group-hover:text-sky-700 transition">
             <Link href={`/products/${product.slug}`}>{product.name}</Link>
           </h3>
 
-          <p className="mt-1.5 text-xs text-slate-600 line-clamp-2 leading-relaxed">
+          <p className="mt-1.5 text-slate-600 leading-relaxed text-base">
             {product.shortDescription}
           </p>
         </div>

@@ -9,7 +9,7 @@ import { SITE_CONFIG } from "@/data/site";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Installation, Warranty & After-Sales Support | Maxwell Induction",
+  title: "Installation, Warranty & After-Sales Support",
   description:
     "Pan-India commercial induction installation, on-site commissioning, operator training, genuine OEM spares, and 12-month standard warranty from Maxwell Induction.",
   path: "/services",
@@ -62,7 +62,7 @@ export default function ServicesPage() {
                 </div>
               </div>
 
-              <p className="mt-3 text-sm text-slate-600 leading-relaxed">
+              <p className="mt-3 text-slate-600 leading-relaxed text-base">
                 As stated in our official technical documentation, Maxwell Induction provides a comprehensive 12 Months Warranty on commercial equipment. This covers manufacturing defects on induction generator modules, digital control circuit boards, and structural stainless steel assemblies under normal commercial operating conditions.
               </p>
 
@@ -90,7 +90,7 @@ export default function ServicesPage() {
               <h3 className="text-sm font-bold text-slate-900 mb-1">
                 Have a Service or Warranty Query?
               </h3>
-              <p className="text-xs text-slate-500 mb-4">
+              <p className="text-slate-600 mb-4 text-base leading-relaxed">
                 Call our direct technical desk with your equipment model and serial number.
               </p>
               <a

@@ -10,7 +10,7 @@ import { SITE_CONFIG } from "@/data/site";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Commercial Induction Equipment for Hotels, Restaurants & QSRs | Industries",
+  title: "Equipment for Hotels, Restaurants & QSRs",
   description:
     "Maxwell commercial induction solutions for hotels, restaurants, catering banquets, hospitals, industrial central kitchens, institutions, airlines & marine galleys.",
   path: "/industries",
@@ -75,7 +75,7 @@ export default function IndustriesPage() {
                 <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900">
                   {ind.name}
                 </h2>
-                <p className="mt-2 text-sm text-slate-600 leading-relaxed font-normal">
+                <p className="mt-2 text-slate-600 leading-relaxed font-normal text-base">
                   {ind.description}
                 </p>
 
@@ -118,10 +118,10 @@ export default function IndustriesPage() {
 
         {/* Bottom Banner */}
         <div className="mt-14 rounded-2xl bg-sky-900 p-8 sm:p-10 text-white text-center">
-          <h3 className="text-2xl font-extrabold">
+          <h3 className="text-2xl font-extrabold text-white">
             Custom Industrial Kitchen Layouts & Consultation
           </h3>
-          <p className="mt-2 text-xs sm:text-sm text-sky-200 max-w-xl mx-auto">
+          <p className="mt-2 text-sky-200 max-w-xl mx-auto text-base leading-relaxed">
             Discuss your project with Maxwell Induction engineers. We assist with electrical load planning, capacity requirements, and turnkey equipment supply.
           </p>
           <div className="mt-6">

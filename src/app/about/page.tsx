@@ -9,7 +9,6 @@ import {
   Snowflake,
   Gauge,
   CheckCircle2,
-  FileDown,
   ArrowRight,
   MapPin,
   Phone,
@@ -22,7 +21,7 @@ import { SITE_CONFIG } from "@/data/site";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "About Maxwell Induction | Commercial Kitchen Equipment Manufacturer",
+  title: "About Maxwell",
   description:
     "Learn about Maxwell Induction, commercial kitchen equipment manufacturer in Chennai, India. Engineering durable induction cooking suites with ~90% thermal efficiency.",
   path: "/about",
@@ -54,10 +53,10 @@ export default function AboutPage() {
               <p className="mt-3 text-lg font-bold text-sky-800">
                 Powering a Cleaner, Smarter Kitchen
               </p>
-              <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
+              <p className="mt-4 text-slate-600 leading-relaxed font-normal text-base">
                 At Maxwell Induction, we believe in smarter technology for a better, sustainable future. Our induction solutions help commercial kitchens cook better, save energy and create a cleaner, safer working environment.
               </p>
-              <p className="mt-3 text-sm text-slate-600 leading-relaxed font-normal">
+              <p className="mt-3 text-slate-600 leading-relaxed font-normal text-base">
                 As a specialized division within the Maxwell Group, Maxwell Induction focuses exclusively on commercial induction engineering. From compact live counter cooktops to 400-liter tilting industrial bratt pans and heavy-duty cooking ranges, every piece of Maxwell equipment is designed around thermal efficiency, precise digital control, and heavy-duty reliability.
               </p>
 
@@ -69,15 +68,6 @@ export default function AboutPage() {
                   <span>Explore Equipment Catalogue</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
-                <a
-                  href={SITE_CONFIG.catalogPdfUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-xs font-bold text-sky-800 hover:text-sky-950 underline"
-                >
-                  <FileDown className="h-4 w-4" />
-                  <span>Download Brochure (PDF)</span>
-                </a>
               </div>
             </div>
 
@@ -108,7 +98,7 @@ export default function AboutPage() {
                 <Gauge className="h-6 w-6" />
               </div>
               <h3 className="text-lg font-bold text-slate-900">~90% Thermal Efficiency</h3>
-              <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+              <p className="mt-2 text-slate-600 leading-relaxed font-normal text-base">
                 Electromagnetic energy penetrates cookware directly, cutting standby losses and reducing fuel expenditure by up to 60% compared to traditional commercial LPG setups.
               </p>
             </div>
@@ -118,7 +108,7 @@ export default function AboutPage() {
                 <ShieldCheck className="h-6 w-6" />
               </div>
               <h3 className="text-lg font-bold text-slate-900">Zero Open Flame Safety</h3>
-              <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+              <p className="mt-2 text-slate-600 leading-relaxed font-normal text-base">
                 Eliminates volatile open flames and red-hot burner surfaces. With Auto Pan Detection, the system turns off instantly when pots are removed or when liquid boils out.
               </p>
             </div>
@@ -128,7 +118,7 @@ export default function AboutPage() {
                 <Snowflake className="h-6 w-6" />
               </div>
               <h3 className="text-lg font-bold text-slate-900">Significantly Cooler Kitchens</h3>
-              <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+              <p className="mt-2 text-slate-600 leading-relaxed font-normal text-base">
                 Because almost no ambient heat radiates into the kitchen, chef fatigue is reduced, and facility exhaust hood CFM and air conditioning requirements are dramatically lower.
               </p>
             </div>
@@ -138,7 +128,7 @@ export default function AboutPage() {
                 <Zap className="h-6 w-6" />
               </div>
               <h3 className="text-lg font-bold text-slate-900">Instant Heat Responsiveness</h3>
-              <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+              <p className="mt-2 text-slate-600 leading-relaxed font-normal text-base">
                 Multi-stage power regulation allows instant transitions from rapid high-heat wok tossing to delicate low-temperature sauce simmering without heat latency.
               </p>
             </div>
@@ -148,7 +138,7 @@ export default function AboutPage() {
                 <Sparkles className="h-6 w-6" />
               </div>
               <h3 className="text-lg font-bold text-slate-900">Easy Clean Ceran Glass</h3>
-              <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+              <p className="mt-2 text-slate-600 leading-relaxed font-normal text-base">
                 Smooth flat surfaces with no grease grates, pilot lights, or deep crevices. Spills do not bake onto the cooler glass, allowing quick wipe-downs between shifts.
               </p>
             </div>
@@ -158,7 +148,7 @@ export default function AboutPage() {
                 <ShieldCheck className="h-6 w-6" />
               </div>
               <h3 className="text-lg font-bold text-slate-900">12 Months Warranty & On-Site Care</h3>
-              <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+              <p className="mt-2 text-slate-600 leading-relaxed font-normal text-base">
                 Every unit is backed by a 12-month standard warranty, factory genuine spares, and a dedicated Pan-India on-site technical support network.
               </p>
             </div>
@@ -175,7 +165,7 @@ export default function AboutPage() {
               <h3 className="text-2xl font-extrabold text-slate-900 mt-1">
                 Chennai Headquarters & Factory
               </h3>
-              <p className="mt-3 text-sm text-slate-600 leading-relaxed">
+              <p className="mt-3 text-slate-600 leading-relaxed text-base">
                 Operating from the PKM Industrial Complex in Mel Ayanambakkam, Chennai, our facility houses commercial testing stations, assembly lines, and technical support teams serving customers across India.
               </p>
 

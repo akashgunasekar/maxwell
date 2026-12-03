@@ -75,7 +75,7 @@ export default function BenefitStrip() {
                   </span>
                 </div>
                 <h4 className="text-sm font-bold text-slate-900 mb-1.5">{b.title}</h4>
-                <p className="text-xs text-slate-600 leading-relaxed font-normal">{b.description}</p>
+                <p className="text-slate-600 leading-relaxed font-normal text-base">{b.description}</p>
               </div>
             );
           })}

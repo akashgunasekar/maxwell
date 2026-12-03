@@ -15,7 +15,7 @@ export default function NotFound() {
         <h1 className="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900">
           Page Not Found
         </h1>
-        <p className="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
+        <p className="mt-3 text-slate-600 leading-relaxed text-base">
           The requested page could not be located. It may have been moved or updated within our commercial induction equipment catalogue.
         </p>
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">

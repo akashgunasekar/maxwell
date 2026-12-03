@@ -6,6 +6,8 @@ export function absoluteUrl(path = "/"): string {
   return new URL(path, SITE_CONFIG.domain).toString();
 }
 
+export const SITE_TITLE = "Maxwell Induction | Commercial Kitchen Equipments";
+
 const DEFAULT_OG_IMAGE = {
   url: "/images/maxwell-kitchen-hero.jpg",
   width: 2480,
@@ -14,7 +16,7 @@ const DEFAULT_OG_IMAGE = {
 };
 
 interface PageMetadataInput {
-  /** Full <title> (rendered with title.absolute, so include the brand). */
+  /** Page-specific title before the site branding. */
   title: string;
   description: string;
   /** Canonical path on the site, e.g. "/products". */
@@ -29,12 +31,14 @@ interface PageMetadataInput {
  * openGraph/twitter objects, so they must be complete on every page.)
  */
 export function buildPageMetadata({
-  title,
+  title: pageTitle,
   description,
   path,
   keywords,
   image = DEFAULT_OG_IMAGE,
 }: PageMetadataInput): Metadata {
+  const title = pageTitle === SITE_TITLE ? SITE_TITLE : `${pageTitle} | ${SITE_TITLE}`;
+
   return {
     title: { absolute: title },
     description,

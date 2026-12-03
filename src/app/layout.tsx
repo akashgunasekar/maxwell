@@ -3,13 +3,14 @@ import { Barlow, Barlow_Condensed } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import BrochureButton from "@/components/BrochureButton";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import QuoteModal from "@/components/QuoteModal";
 import JsonLd from "@/components/JsonLd";
 import Analytics from "@/components/Analytics";
 import { QuoteProvider } from "@/context/QuoteContext";
 import { SITE_CONFIG } from "@/data/site";
-import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
+import { organizationJsonLd, SITE_TITLE, websiteJsonLd } from "@/lib/seo";
 
 const barlow = Barlow({
   variable: "--font-barlow",
@@ -34,10 +35,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.domain),
-  title: {
-    default: "Maxwell Induction | Commercial Induction Kitchen Equipment",
-    template: "%s | Maxwell Induction",
-  },
+  title: SITE_TITLE,
   description:
     "Professional induction solutions for commercial kitchens, designed around efficient cooking, precise temperature control, safer operation and professional kitchen performance.",
   keywords: [
@@ -72,7 +70,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Maxwell Induction | Commercial Induction Kitchen Equipment",
+    title: SITE_TITLE,
     description:
       "Powering a Cleaner, Smarter Kitchen. Discover Maxwell Induction's complete range of tabletop, commercial, bulk cooking, and steam induction equipment.",
     url: SITE_CONFIG.domain,
@@ -90,7 +88,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Maxwell Induction | Commercial Induction Kitchen Equipment",
+    title: SITE_TITLE,
     description:
       "Powering a Cleaner, Smarter Kitchen. High-efficiency commercial induction suites with 90% thermal transfer.",
     images: ["/images/maxwell-kitchen-hero.jpg"],
@@ -137,6 +135,7 @@ export default function RootLayout({
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />
+          <BrochureButton />
           <WhatsAppButton />
           <QuoteModal />
         </QuoteProvider>

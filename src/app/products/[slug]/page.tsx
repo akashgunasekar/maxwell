@@ -10,7 +10,6 @@ import {
   ArrowRight,
   CheckCircle2,
   Phone,
-  FileDown,
   Layers,
   Sparkles,
   HelpCircle,
@@ -26,7 +25,7 @@ import {
 } from "@/data/products";
 import { getProductSeo, getRelatedProductsSeo } from "@/data/product-seo";
 import { SITE_CONFIG } from "@/data/site";
-import { breadcrumbJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, buildPageMetadata, SITE_TITLE } from "@/lib/seo";
 
 interface ProductPageProps {
   params: Promise<{
@@ -50,15 +49,16 @@ export async function generateMetadata({
 
   if (!product) {
     return {
-      title: "Product Not Found | Maxwell Induction",
+      title: { absolute: `Product Not Found | ${SITE_TITLE}` },
     };
   }
 
   const seo = getProductSeo(product);
 
-  return {
-    title: { absolute: seo.title },
+  return buildPageMetadata({
+    title: seo.title.replace(/ \| Maxwell(?: Induction)?$/, ""),
     description: seo.description,
+    path: `/products/${product.slug}`,
     keywords: [
       product.name.toLowerCase(),
       product.categoryName.toLowerCase(),
@@ -68,32 +68,11 @@ export async function generateMetadata({
       ...seo.keywords,
       ...product.models.map((m) => m.model.toLowerCase()),
     ],
-    alternates: {
-      canonical: `/products/${product.slug}`,
+    image: {
+      url: product.image,
+      alt: seo.imageAlt,
     },
-    openGraph: {
-      title: seo.title,
-      description: seo.description,
-      url: `/products/${product.slug}`,
-      siteName: SITE_CONFIG.name,
-      locale: "en_IN",
-      type: "website",
-      images: [
-        {
-          url: product.image,
-          width: 800,
-          height: 600,
-          alt: seo.imageAlt,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: seo.title,
-      description: seo.description,
-      images: [product.image],
-    },
-  };
+  });
 }
 
 export default async function ProductDetailPage({ params }: ProductPageProps) {
@@ -119,12 +98,6 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
       name: "Maxwell Induction",
     },
     category: product.categoryName,
-    offers: {
-      "@type": "AggregateOffer",
-      priceCurrency: "INR",
-      price: "Contact for Quote",
-      availability: "https://schema.org/InStock",
-    },
     additionalProperty: product.models.map((m) => ({
       "@type": "PropertyValue",
       name: m.model,
@@ -196,7 +169,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 {seo.h1}
               </h1>
 
-              <div className="mt-3 space-y-2 text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
+              <div className="mt-3 max-w-prose space-y-3 text-base text-slate-600 leading-relaxed font-normal">
                 {seo.intro.map((p, i) => (
                   <p key={i}>{p}</p>
                 ))}
@@ -280,7 +253,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               <span className="text-xs font-bold text-slate-900 block mb-1">
                 Brochure Reference:
               </span>
-              <p className="text-xs text-slate-500 leading-relaxed">
+              <p className="text-slate-600 leading-relaxed text-base">
                 Specifications for this product are verified directly against Maxwell Induction brochure Page {product.brochurePage}.
               </p>
             </div>
@@ -328,7 +301,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                     <HelpCircle className="h-4 w-4 text-sky-700 shrink-0 mt-0.5" />
                     <span>{faq.q}</span>
                   </h3>
-                  <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed pl-6.5 font-normal">
+                  <p className="mt-2 text-slate-600 leading-relaxed pl-6.5 font-normal text-base">
                     {faq.a}
                   </p>
                 </div>
@@ -347,7 +320,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               <h3 className="text-2xl font-extrabold text-slate-900">
                 Request a Quotation for {product.name}
               </h3>
-              <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              <p className="mt-2 text-slate-600 leading-relaxed text-base">
                 Connect directly with our commercial technical team for volume pricing, 3-phase electrical installation requirements, and Pan-India delivery timelines.
               </p>
 

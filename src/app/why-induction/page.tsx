@@ -3,12 +3,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import WhyInduction from "@/components/WhyInduction";
-import { ArrowRight, FileDown, CheckCircle2, ShieldCheck, Phone } from "lucide-react";
+import { ArrowRight, CheckCircle2, ShieldCheck, Phone } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Why Choose Commercial Induction Cooking? | Energy Efficiency & Benefits",
+  title: "Why Choose Commercial Induction Cooking?",
   description:
     "Discover the benefits of commercial induction cooking equipment: ~90% energy efficiency, zero open flames, cooler ambient kitchens, and fast temperature response.",
   path: "/why-induction",
@@ -100,7 +100,7 @@ export default function WhyInductionPage() {
           <h3 className="text-xl sm:text-2xl font-extrabold !text-white">
             Ready to Transition Your Kitchen to Induction?
           </h3>
-          <p className="mt-2 text-xs sm:text-sm text-sky-200 max-w-xl mx-auto">
+          <p className="mt-2 text-sky-200 max-w-xl mx-auto text-base leading-relaxed">
             Our engineers provide free kitchen electrical requirement assessments and return-on-investment calculations for your commercial setup.
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-4">

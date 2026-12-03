@@ -10,31 +10,30 @@ import {
   Snowflake,
   Gauge,
   CheckCircle2,
-  FileDown,
   Layers,
   Phone,
 } from "lucide-react";
 import Hero from "@/components/Hero";
 import BenefitStrip from "@/components/BenefitStrip";
-import SectionHeading from "@/components/SectionHeading";
-import ProductCard from "@/components/ProductCard";
+import FeaturedEquipment from "@/components/FeaturedEquipment";
+import PlanKitchen from "@/components/PlanKitchen";
 import WhyInduction from "@/components/WhyInduction";
 import Industries from "@/components/Industries";
 import Services from "@/components/Services";
 import GroupBrands from "@/components/GroupBrands";
-import { PRODUCTS } from "@/data/products";
-import { CATEGORIES } from "@/data/categories";
 import { SITE_CONFIG } from "@/data/site";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata, SITE_TITLE } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Commercial Induction Kitchen Equipment Manufacturer | Maxwell Induction",
+  title: SITE_TITLE,
   description:
     "Maxwell Induction is a leading commercial induction kitchen equipment manufacturer in Chennai, India. Energy-efficient induction cooktops, boiling pans, bratt pans, woks & steamers.",
   path: "/",
   keywords: [
     "commercial induction kitchen equipment manufacturer",
     "best induction equipment",
+    "best induction equipment Maxwell",
+    "Maxwell commercial induction kitchen equipment",
     "commercial induction kitchen equipment",
     "commercial induction cooking equipment",
     "industrial induction kitchen equipment",
@@ -49,31 +48,20 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function HomePage() {
-  // 8 Curated Featured Products per Section 44
-  const featuredProductSlugs = [
-    "dual-zone-burner-range",
-    "commercial-induction-cooktop",
-    "commercial-induction-hot-plate",
-    "induction-oil-fry-kadai-wok",
-    "induction-tabletop-cooktop",
-    "commercial-induction-boiling-pan",
-    "commercial-induction-bratt-pan",
-    "commercial-induction-multi-food-steamer",
-  ];
-
-  const featuredProducts = PRODUCTS.filter((p) =>
-    featuredProductSlugs.includes(p.slug)
-  );
-
   return (
     <div className="w-full">
       {/* 1. HERO */}
       <Hero />
 
-      {/* 2. KEY BENEFITS STRIP (SAFE, FAST, CLEAN, COOL, EFFICIENT) */}
-      <BenefitStrip />
+      {/* 4. FEATURED PRODUCTS */}
+      <FeaturedEquipment />
 
-      {/* 3. ABOUT / INTRODUCTION */}
+      {/* 5. PLAN YOUR INDUCTION KITCHEN */}
+      <PlanKitchen />
+
+      {/* 6. WHY INDUCTION */}
+      <WhyInduction showBenefits={false} />
+   {/* 3. ABOUT / INTRODUCTION */}
       <section className="bg-white py-14 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
@@ -88,7 +76,7 @@ export default function HomePage() {
               <p className="mt-4 text-base text-slate-600 leading-relaxed font-normal">
                 At Maxwell Induction, we believe in smarter technology for a better, sustainable future. Our commercial induction solutions help professional kitchens cook faster, save substantial energy, and create a safer, radically cooler work environment.
               </p>
-              <p className="mt-3 text-sm text-slate-600 leading-relaxed font-normal">
+              <p className="mt-3 text-slate-600 leading-relaxed font-normal text-base">
                 By replacing inefficient open fossil fuel flames with high-efficiency electromagnetic heat transfer, Maxwell equipment eliminates radiant heat spillover, eradicates toxic combustion gases, and provides instantaneous temperature repeatability across 20+ commercial models.
               </p>
 
@@ -98,7 +86,7 @@ export default function HomePage() {
                     <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
                     <span>~90% Thermal Transfer</span>
                   </div>
-                  <p className="mt-1 text-xs text-slate-500">
+                  <p className="mt-1 text-slate-600 text-base leading-relaxed">
                     Direct electromagnetic energy eliminates surrounding radiant heat losses.
                   </p>
                 </div>
@@ -108,7 +96,7 @@ export default function HomePage() {
                     <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
                     <span>60% Fuel Cost Reduction</span>
                   </div>
-                  <p className="mt-1 text-xs text-slate-500">
+                  <p className="mt-1 text-slate-600 text-base leading-relaxed">
                     Significantly lower ongoing operating expenses compared to commercial LPG cylinders.
                   </p>
                 </div>
@@ -122,15 +110,6 @@ export default function HomePage() {
                   <span>Learn More About Maxwell</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
-                <a
-                  href={SITE_CONFIG.catalogPdfUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-xs font-bold text-sky-800 hover:text-sky-950 underline"
-                >
-                  <FileDown className="h-4 w-4" />
-                  <span>Download Product Brochure</span>
-                </a>
               </div>
             </div>
 
@@ -150,7 +129,7 @@ export default function HomePage() {
                     <p className="text-xs font-bold uppercase tracking-wider text-sky-300">
                       Engineered for High-Output Brigades
                     </p>
-                    <h3 className="text-base sm:text-lg font-extrabold mt-0.5">
+                    <h3 className="text-base sm:text-lg font-extrabold mt-0.5 text-white">
                       Cleaner, Cooler, and Safer Commercial Kitchens
                     </h3>
                   </div>
@@ -160,101 +139,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      {/* 4. FEATURED PRODUCTS */}
-      <section className="bg-slate-50 py-14 lg:py-20 border-t border-slate-200">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between mb-10">
-            <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-sky-800 mb-2">
-                Industry-Leading Range
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-                Featured Commercial Induction Equipment
-              </h2>
-              <p className="mt-1.5 text-xs sm:text-sm text-slate-600">
-                Curated selection of our most popular commercial cooktops, boiling pans, fryers, and tawas.
-              </p>
-            </div>
-            <Link
-              href="/products"
-              className="mt-4 sm:mt-0 inline-flex items-center gap-1.5 text-xs font-bold text-sky-800 hover:text-sky-950 transition"
-            >
-              <span>View All 20 Products</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {featuredProducts.map((p) => (
-              <ProductCard key={p.id} product={p} />
-            ))}
-          </div>
-
-          <div className="mt-12 text-center">
-            <Link
-              href="/products"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-sky-700 px-8 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm hover:bg-sky-800 transition"
-            >
-              <span>Explore Complete 20-Product Catalogue</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. PRODUCT CATEGORIES OVERVIEW */}
-      <section className="bg-white py-14 lg:py-20 border-t border-slate-200">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            badge="Full Equipment Spectrum"
-            title="Complete Product Categories"
-            subtitle="Organized across five specialized commercial equipment divisions directly from the official Maxwell brochure."
-          />
-
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {CATEGORIES.map((cat, idx) => (
-              <Link
-                key={cat.id}
-                href={`/products?category=${cat.id}`}
-                className={`group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:-translate-y-1 hover:border-sky-400 hover:shadow-md ${
-                  idx === 4 ? "sm:col-span-2 lg:col-span-1" : ""
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="rounded-lg bg-sky-50 px-3 py-1 text-xs font-bold text-sky-800 border border-sky-100">
-                      Category 0{idx + 1}
-                    </span>
-                    <span className="text-xs font-semibold text-slate-500">
-                      {cat.productCount} Products
-                    </span>
-                  </div>
-
-                  <h3 className="text-lg font-bold text-slate-900 group-hover:text-sky-700 transition">
-                    {cat.name}
-                  </h3>
-
-                  <p className="mt-2 text-xs text-slate-600 leading-relaxed font-normal">
-                    {cat.description}
-                  </p>
-                </div>
-
-                <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
-                  <span className="text-xs font-bold text-sky-700 group-hover:text-sky-900">
-                    Browse Category
-                  </span>
-                  <ArrowRight className="h-3.5 w-3.5 text-sky-600 group-hover:translate-x-1 transition-transform" />
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 6. WHY INDUCTION */}
-      <WhyInduction />
-
+    {/* 2. KEY BENEFITS STRIP (SAFE, FAST, CLEAN, COOL, EFFICIENT) */}
+      <BenefitStrip />
       {/* 7. INDUSTRIES SERVED */}
       <Industries />
 

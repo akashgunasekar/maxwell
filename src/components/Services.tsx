@@ -90,7 +90,7 @@ export default function Services({ showHeading = true }: { showHeading?: boolean
                       <h3 className="text-base font-bold text-slate-900">{s.title}</h3>
                     </div>
                   </div>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+                  <p className="text-slate-600 leading-relaxed font-normal text-base">
                     {s.description}
                   </p>
                 </div>
@@ -108,7 +108,7 @@ export default function Services({ showHeading = true }: { showHeading?: boolean
             <h4 className="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">
               Connect With Maxwell Induction Technical Desk
             </h4>
-            <p className="text-xs sm:text-sm text-slate-600 mt-1">
+            <p className="text-slate-600 mt-1 text-base leading-relaxed">
               Direct factory support for new equipment commissioning, electrical specifications, and warranty requests.
             </p>
           </div>

@@ -125,7 +125,7 @@ export default function ProductGrid({
       ) : (
         <div className="rounded-2xl border border-slate-200 bg-slate-50 p-12 text-center">
           <p className="text-base font-bold text-slate-800">No equipment found matching &quot;{searchQuery}&quot;</p>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-slate-600 text-base leading-relaxed">
             Try checking for different terms like &quot;cooktop&quot;, &quot;boiler&quot;, &quot;fryer&quot;, &quot;steamer&quot;, or clear your filter.
           </p>
           <button

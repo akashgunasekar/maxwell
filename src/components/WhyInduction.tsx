@@ -9,13 +9,17 @@ import {
   TrendingDown,
   Wrench,
   CheckCircle,
-  FileDown,
   ArrowRight,
 } from "lucide-react";
 import SectionHeading from "./SectionHeading";
-import { SITE_CONFIG } from "@/data/site";
 
-export default function WhyInduction({ showHeading = true }: { showHeading?: boolean }) {
+export default function WhyInduction({
+  showHeading = true,
+  showBenefits = true,
+}: {
+  showHeading?: boolean;
+  showBenefits?: boolean;
+}) {
   const corePillars = [
     {
       title: "Safe Operation",
@@ -124,7 +128,7 @@ export default function WhyInduction({ showHeading = true }: { showHeading?: boo
                       <h3 className="text-lg font-bold text-slate-900">{p.title}</h3>
                     </div>
                   </div>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+                  <p className="text-slate-600 leading-relaxed font-normal text-base">
                     {p.description}
                   </p>
                 </div>
@@ -140,6 +144,7 @@ export default function WhyInduction({ showHeading = true }: { showHeading?: boo
         </div>
 
         {/* Brochure Fact-Based Additional Benefits Checklist */}
+        {showBenefits && (
         <div className="mt-14 rounded-2xl border border-slate-200 bg-slate-50 p-8">
           <div className="max-w-3xl mb-6">
             <span className="text-xs font-bold uppercase tracking-wider text-sky-800">
@@ -148,7 +153,7 @@ export default function WhyInduction({ showHeading = true }: { showHeading?: boo
             <h3 className="text-xl font-bold text-slate-900 mt-1">
               Brochure Technical & Operational Benefits
             </h3>
-            <p className="text-xs sm:text-sm text-slate-600 mt-1">
+            <p className="text-slate-600 mt-1 text-base leading-relaxed">
               Documented directly from the Maxwell commercial equipment manual for professional hospitality and catering decision makers.
             </p>
           </div>
@@ -170,15 +175,6 @@ export default function WhyInduction({ showHeading = true }: { showHeading?: boo
               Backed by Maxwell&apos;s Pan-India Technical Service Network & 12 Months Warranty.
             </div>
             <div className="flex items-center gap-3">
-              <a
-                href={SITE_CONFIG.catalogPdfUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-xs font-bold text-sky-800 hover:text-sky-950 underline"
-              >
-                <FileDown className="h-4 w-4" />
-                <span>Download Technical Catalogue</span>
-              </a>
               <Link
                 href="/contact"
                 className="inline-flex items-center gap-1.5 rounded-lg bg-sky-700 px-4 py-2 text-xs font-bold uppercase tracking-wider text-white hover:bg-sky-800 transition"
@@ -189,6 +185,7 @@ export default function WhyInduction({ showHeading = true }: { showHeading?: boo
             </div>
           </div>
         </div>
+        )}
       </div>
     </section>
   );
