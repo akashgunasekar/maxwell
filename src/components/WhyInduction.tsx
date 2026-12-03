@@ -66,15 +66,15 @@ export default function WhyInduction({
       brochureHighlight: "Reduces Kitchen Exhaust Hood & Fresh Air Circulation Loads",
     },
     {
-      title: "High Efficiency (~90%)",
-      tagline: "60% Lower Operating Cost vs LPG",
+      title: "Direct Induction Heating",
+      tagline: "Compare Costs for Your Kitchen",
       description:
-        "Conventional commercial gas stoves waste over 55-60% of their heat energy escaping into surrounding air. Maxwell Induction achieves approximately 90% thermal efficiency as energy passes directly into food, yielding documented operational savings up to 60% compared to LPG cylinders.",
+        "Induction heats compatible cookware directly. Compare electricity and LPG consumption for the same batch, using your local rates and including preheating and idle time.",
       icon: TrendingDown,
       color: "text-blue-700",
       bgColor: "bg-blue-50",
       borderColor: "border-blue-200",
-      brochureHighlight: "~90% Heat Transfer with Minimal Energy Loss",
+      brochureHighlight: "Direct Heat Transfer to Cookware",
     },
   ];
 
@@ -83,7 +83,7 @@ export default function WhyInduction({
     "No Toxic Gases (Zero CO / CO2 combustion)",
     "Auto Pan Detection System",
     "Instant Multi-Stage Temperature Control",
-    "60%* Cheaper than L.P.G",
+    "Operating costs vary with local energy rates and usage",
     "No Overheated Surface, Hence Absolutely Safe On Oil Spill",
     "Suitable for All Commercial Cooking Types",
     "Reduces Risk of Burn Injuries & Kitchen Illness",

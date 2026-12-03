@@ -1,5 +1,6 @@
 import { CATEGORIES } from "@/data/categories";
 import type { Metadata } from "next";
+import Link from "next/link";
 import ProductGrid from "@/components/ProductGrid";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { PRODUCTS } from "@/data/products";
@@ -51,6 +52,9 @@ export default async function ProductsPage({
             <p className="mt-2 text-slate-600 max-w-3xl leading-relaxed text-base">
               Compare Maxwell commercial induction kitchen equipment by capacity and power to find the best fit for your kitchen. Explore frying pans, flat ranges, hot plates, boiling pans, bratt pans, cooking mixer machines, and steamers.
             </p>
+            <Link href="/products/bulk-cooking" className="mt-3 inline-block font-semibold text-brand-blue underline underline-offset-2">
+              Compare bulk cooking equipment
+            </Link>
           </div>
 
         </div>

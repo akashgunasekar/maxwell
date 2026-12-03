@@ -22,6 +22,7 @@ interface PageMetadataInput {
   /** Canonical path on the site, e.g. "/products". */
   path: string;
   keywords?: string[];
+  brandSuffix?: string;
   image?: { url: string; width?: number; height?: number; alt: string };
 }
 
@@ -35,9 +36,10 @@ export function buildPageMetadata({
   description,
   path,
   keywords,
+  brandSuffix = SITE_TITLE,
   image = DEFAULT_OG_IMAGE,
 }: PageMetadataInput): Metadata {
-  const title = pageTitle === SITE_TITLE ? SITE_TITLE : `${pageTitle} | ${SITE_TITLE}`;
+  const title = pageTitle === SITE_TITLE ? SITE_TITLE : `${pageTitle} | ${brandSuffix}`;
 
   return {
     title: { absolute: title },

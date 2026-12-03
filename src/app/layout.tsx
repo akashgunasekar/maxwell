@@ -90,7 +90,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: SITE_TITLE,
     description:
-      "Powering a Cleaner, Smarter Kitchen. High-efficiency commercial induction suites with 90% thermal transfer.",
+      "Powering a Cleaner, Smarter Kitchen. Commercial induction equipment for hotels, restaurants, and central kitchens.",
     images: ["/images/maxwell-kitchen-hero.jpg"],
   },
   // Google Search Console HTML-tag verification (set NEXT_PUBLIC_GSC_VERIFICATION)

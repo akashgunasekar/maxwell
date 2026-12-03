@@ -22,6 +22,7 @@ import JsonLd from "@/components/JsonLd";
 import {
   PRODUCTS,
   getProductBySlug,
+  getModelValues,
 } from "@/data/products";
 import { getProductSeo, getRelatedProductsSeo } from "@/data/product-seo";
 import { SITE_CONFIG } from "@/data/site";
@@ -57,6 +58,7 @@ export async function generateMetadata({
 
   return buildPageMetadata({
     title: seo.title.replace(/ \| Maxwell(?: Induction)?$/, ""),
+    brandSuffix: "Maxwell Induction",
     description: seo.description,
     path: `/products/${product.slug}`,
     keywords: [
@@ -111,7 +113,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
     { label: "Products", href: "/products" },
     {
       label: product.categoryName,
-      href: `/products?category=${product.category}`,
+      href: product.category === "bulk-cooking" ? "/products/bulk-cooking" : `/products?category=${product.category}`,
     },
     { label: product.name },
   ];
@@ -169,30 +171,28 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 {seo.h1}
               </h1>
 
+              <p className="mt-3 text-base leading-relaxed text-slate-700">{product.shortDescription}</p>
+
+              <dl className="mt-6 grid gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:grid-cols-3">
+                {([
+                  ["Capacity", "capacity"],
+                  ["Rated power", "power"],
+                  ["Supply voltage", "voltage"],
+                ] as const).map(([label, field]) => {
+                  const value = getModelValues(product, field);
+                  return value ? (
+                    <div key={field}>
+                      <dt className="text-sm font-semibold text-slate-600">{label}</dt>
+                      <dd className="mt-1 font-bold text-slate-900">{value}</dd>
+                    </div>
+                  ) : null;
+                })}
+              </dl>
+
               <div className="mt-3 max-w-prose space-y-3 text-base text-slate-600 leading-relaxed font-normal">
                 {seo.intro.map((p, i) => (
                   <p key={i}>{p}</p>
                 ))}
-              </div>
-
-              {/* Quick Specs Highlight Strip */}
-              <div className="mt-6 rounded-xl bg-slate-50 border border-slate-200 p-4">
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
-                  <div>
-                    <span className="text-slate-400 block font-medium">Thermal Efficiency</span>
-                    <span className="font-extrabold text-slate-900 text-sm">~90% Direct Heat</span>
-                  </div>
-                  <div>
-                    <span className="text-slate-400 block font-medium">Model Variants</span>
-                    <span className="font-extrabold text-sky-800 text-sm">
-                      {product.models.length} Model{product.models.length > 1 ? "s" : ""}
-                    </span>
-                  </div>
-                  <div>
-                    <span className="text-slate-400 block font-medium">Safety Standard</span>
-                    <span className="font-extrabold text-emerald-700 text-sm">Auto Pan Detection</span>
-                  </div>
-                </div>
               </div>
 
               {/* Action Buttons */}

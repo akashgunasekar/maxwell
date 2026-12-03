@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/about",
     "/products",
+    "/products/bulk-cooking",
     "/why-induction",
     "/industries",
     "/services",

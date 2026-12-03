@@ -23,7 +23,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "About Maxwell",
   description:
-    "Learn about Maxwell Induction, commercial kitchen equipment manufacturer in Chennai, India. Engineering durable induction cooking suites with ~90% thermal efficiency.",
+    "Learn about Maxwell Induction, commercial kitchen equipment manufacturer in Chennai, India. Engineering durable induction cooking suites for hotels, catering operations, and central kitchens.",
   path: "/about",
   keywords: [
     "commercial kitchen equipment manufacturer",
@@ -97,9 +97,9 @@ export default function AboutPage() {
               <div className="rounded-xl bg-sky-100 p-3 text-sky-800 w-fit mb-4">
                 <Gauge className="h-6 w-6" />
               </div>
-              <h3 className="text-lg font-bold text-slate-900">~90% Thermal Efficiency</h3>
+              <h3 className="text-lg font-bold text-slate-900">Direct Pan Heating</h3>
               <p className="mt-2 text-slate-600 leading-relaxed font-normal text-base">
-                Electromagnetic energy penetrates cookware directly, cutting standby losses and reducing fuel expenditure by up to 60% compared to traditional commercial LPG setups.
+                Induction transfers energy into compatible cookware. Compare savings for your workload using measured energy consumption and local tariffs.
               </p>
             </div>
 

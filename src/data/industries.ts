@@ -33,7 +33,7 @@ export const INDUSTRIES: Industry[] = [
     shortDescription: "Heavy-duty mass feeding systems for university campuses, corporate cafeterias, and training centers.",
     description: "Educational institutions and corporate pantries serve thousands of meals within tight lunch windows. High-capacity induction steamers, cooktops, and boiling pans guarantee safe, scheduled, and energy-efficient meal deliveries.",
     recommendedCategories: ["bulk-cooking", "specialized", "commercial"],
-    keyBenefits: ["60% lower operating cost vs LPG", "Automated pan detection and timer controls", "Highest food safety and worker security"],
+    keyBenefits: ["Direct pan heating", "Automated pan detection and timer controls", "Highest food safety and worker security"],
     image: "/images/ind_institutions_hospitals.jpg",
   },
   {

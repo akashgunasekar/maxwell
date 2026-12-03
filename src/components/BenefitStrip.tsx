@@ -41,8 +41,8 @@ export default function BenefitStrip() {
     },
     {
       label: "EFFICIENT",
-      title: "~90% Thermal Transfer",
-      description: "Delivers approximately 90% energy efficiency directly into food, cutting operating energy costs by up to 60% compared to commercial LPG.",
+      title: "Direct Pan Heating",
+      description: "Induction heats compatible cookware directly. Operating costs depend on the equipment, cooking workload, and local energy prices.",
       icon: Gauge,
       color: "text-blue-600",
       bgColor: "bg-blue-50",

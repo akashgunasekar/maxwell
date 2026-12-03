@@ -4,7 +4,12 @@ import React, { useState, useMemo } from "react";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import { Product } from "@/data/products";
 import { CATEGORIES } from "@/data/categories";
+import { EQUIPMENT_GROUPS } from "@/data/equipment-groups";
 import ProductCard from "./ProductCard";
+
+const featuredSlugs = new Set(
+  EQUIPMENT_GROUPS.flatMap(({ items }) => items.map(({ slug }) => slug)),
+);
 
 interface ProductGridProps {
   products: Product[];
@@ -38,6 +43,23 @@ export default function ProductGrid({
       return categoryMatch && (nameMatch || catMatch || descMatch || modelMatch);
     });
   }, [products, selectedCategory, searchQuery]);
+
+  const productsBySlug = new Map(filteredProducts.map((product) => [product.slug, product]));
+  const groups = EQUIPMENT_GROUPS.map(({ id, title, description, items }) => ({
+    id,
+    title,
+    description,
+    products: items.flatMap(({ slug }) => {
+      const product = productsBySlug.get(slug);
+      return product ? [product] : [];
+    }),
+  }));
+  groups.push({
+    id: "additional-equipment",
+    title: "Additional Equipment",
+    description: "",
+    products: filteredProducts.filter(({ slug }) => !featuredSlugs.has(slug)),
+  });
 
   return (
     <div>
@@ -117,9 +139,21 @@ export default function ProductGrid({
 
       {/* Grid of Product Cards */}
       {filteredProducts.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {filteredProducts.map((product) => (
-            <ProductCard key={product.id} product={product} />
+        <div className="space-y-12">
+          {groups.filter((group) => group.products.length > 0).map((group) => (
+            <section key={group.id} aria-labelledby={`catalogue-${group.id}`}>
+              <h2 id={`catalogue-${group.id}`} className="text-3xl font-extrabold tracking-tight text-brand-navy sm:text-4xl">
+                {group.title}
+              </h2>
+              {group.description && (
+                <p className="mt-2 text-base leading-relaxed text-slate-600">{group.description}</p>
+              )}
+              <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {group.products.map((product) => (
+                  <ProductCard key={product.id} product={product} />
+                ))}
+              </div>
+            </section>
           ))}
         </div>
       ) : (

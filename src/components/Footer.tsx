@@ -29,7 +29,7 @@ export default function Footer() {
               Powering a Cleaner, Smarter Kitchen
             </p>
             <p className="max-w-sm text-slate-600 leading-relaxed text-base">
-              Maxwell Induction is an established commercial induction equipment manufacturer engineering professional cooking, boiling, frying, and steaming solutions with 90% thermal efficiency and flame-free reliability.
+              Maxwell Induction is an established commercial induction equipment manufacturer engineering professional cooking, boiling, frying, and steaming solutions with direct induction heating.
             </p>
 
             <div className="pt-2">

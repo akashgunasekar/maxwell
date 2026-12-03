@@ -152,7 +152,7 @@ export const PRODUCTS: Product[] = [
     brochurePage: 4,
     featured: true,
     shortDescription: "Heavy-duty freestanding commercial induction cooktop range with integrated rear backsplash, from 8 kW to 18 kW.",
-    description: "The Maxwell Commercial Induction Cooktop is an industrial-strength freestanding range built for continuous, heavy duty cooking in high-volume hotel and hospital kitchens. Available in 8 kW, 12 kW, 15 kW, and 18 kW ratings with a heavy stainless steel body and 600 mm tall rear backsplash, it replaces conventional gas burners with cleaner, cooler, and 90% thermally efficient induction technology.",
+    description: "The Maxwell Commercial Induction Cooktop is an industrial-strength freestanding range built for continuous, heavy duty cooking in high-volume hotel and hospital kitchens. Available in 8 kW, 12 kW, 15 kW, and 18 kW ratings with a heavy stainless steel body and 600 mm tall rear backsplash, it replaces conventional gas burners with direct induction heating.",
     image: "/products/maxwell-induction-flat-range.webp",
     features: [
       "Heavy freestanding design with 600 mm rear stainless backsplash",
@@ -407,7 +407,7 @@ export const PRODUCTS: Product[] = [
     brochurePage: 3,
     featured: true,
     shortDescription: "Compact commercial tabletop induction cooktop with instant digital temperature control and auto pan detection.",
-    description: "The Maxwell Induction Tabletop Cooktop delivers fast, reliable, and energy-efficient commercial cooking in a space-saving countertop form factor. Designed for hotel live stations, à la carte preparation, and compact commercial kitchens, it transfers up to 90% of heat directly into cookware without open flames.",
+    description: "The Maxwell Induction Tabletop Cooktop delivers fast, reliable, and energy-efficient commercial cooking in a space-saving countertop form factor. Designed for hotel live stations, à la carte preparation, and compact commercial kitchens, it heats compatible cookware directly without an open flame.",
     image: "/products/maxwell-tabletop-flat-range.webp",
     features: [
       "Auto Pan Detection with auto safety shut-off",
@@ -527,7 +527,7 @@ export const PRODUCTS: Product[] = [
     categoryName: "Tabletop Induction Equipment",
     brochurePage: 3,
     shortDescription: "3-Foot commercial tabletop induction hot plate for dosas, rotis, parathas, and continuous griddle searing.",
-    description: "The Maxwell 3-Foot Tabletop Induction Hot Plate delivers uniform edge-to-edge heat across its heavy composite griddle surface. Induction coils positioned underneath ensure zero cold spots, rapid recovery after placing chilled dough, and 60% lower operating costs compared to commercial LPG flat tops.",
+    description: "The Maxwell 3-Foot Tabletop Induction Hot Plate delivers uniform edge-to-edge heat across its heavy composite griddle surface. Induction coils positioned underneath ensure zero cold spots, and rapid recovery after placing chilled dough.",
     image: "/products/maxwell-tabletop-hot-plate.webp",
     features: [
       "3 Feet wide commercial cooking surface",
@@ -975,4 +975,10 @@ export function getFeaturedProducts(): Product[] {
 
 export function getRelatedProducts(product: Product, limit = 4): Product[] {
   return PRODUCTS.filter((p) => p.category === product.category && p.id !== product.id).slice(0, limit);
+}
+
+export function getModelValues(product: Product, field: "capacity" | "power" | "voltage"): string {
+  return [...new Set(product.models.map((model) => model[field]).filter(Boolean))]
+    .sort((a, b) => (a ?? "").localeCompare(b ?? "", "en", { numeric: true }))
+    .join(", ");
 }

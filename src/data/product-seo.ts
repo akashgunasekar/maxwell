@@ -120,7 +120,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
       "Maxwell freestanding commercial induction cooktop flat range with stainless steel body and rear backsplash",
     intro: [
       "The Maxwell Commercial Induction Cooktop is a freestanding induction flat range for hotel, hospital and institutional kitchens that need continuous, high-capacity cooking. It is built on a heavy stainless steel body with a 600 mm rear backsplash and a wipe-clean flat Ceran glass deck with no grease grates to clean. Four power ratings are offered: 8 kW (MI-FR-08), 12 kW (MI-FR-12), 15 kW (MI-FR-15) and 18 kW (MI-FR-18). All share a 650 mm x 700 mm footprint, so you can match output to your largest pots without changing the layout of the cooking line.",
-      "Auto Pan Detection switches heating off when cookware is removed, and the 415 V three-phase supply is designed for commercial loads. Compared with a conventional gas burner, an induction flat range puts the heat into the pan rather than into the kitchen, and Maxwell rates the technology at around 90% thermal efficiency. Typical uses are stock pot simmering, high-capacity soup boiling and general commercial cooking in hotel main kitchens. Maxwell Induction manufactures the cooktop in Chennai and supplies it Pan-India with a 12-month equipment warranty.",
+      "Auto Pan Detection switches heating off when cookware is removed, and the 415 V three-phase supply is designed for commercial loads. Compared with a conventional gas burner, an induction flat range puts the heat into the pan rather than into the kitchen. Typical uses are stock pot simmering, high-capacity soup boiling and general commercial cooking in hotel main kitchens. Maxwell Induction manufactures the cooktop in Chennai and supplies it Pan-India with a 12-month equipment warranty.",
     ],
     faqs: [
       {
@@ -279,7 +279,7 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
       "Maxwell commercial tabletop induction cooktop with flat glass cooking zone and digital control panel",
     intro: [
       "The Maxwell Induction Tabletop Cooktop is a compact commercial induction cooker that sits on a counter, making it a practical choice for hotel live stations, à la carte preparation, pantries and small commercial kitchens. A flat Ceran glass cooking zone is housed in a heavy-duty stainless steel body, with instant multi-level digital temperature control and Auto Pan Detection that shuts the unit off when the pan is lifted. Two models are available: the 3.5 kW MI-TT-3.5 and the 5 kW MI-TT-5.0, both on a 220 V, 50 Hz supply.",
-      "Maxwell states that up to 90% of the energy is transferred into the cookware, and because there is no flame the surrounding kitchen stays cooler. This energy efficient induction cooking equipment is used for à la carte cooking, live buffet stations, pantry cooking and catering or banquet service. When you need more than one zone, the Dual Zone Tabletop Cooktop / Wok or the Four Zone range may suit better. Maxwell Induction, a commercial kitchen equipment manufacturer in Chennai, supplies tabletop cooktops across India with a 12-month warranty.",
+      "Induction heats compatible cookware directly without an open burner flame. This energy efficient induction cooking equipment is used for à la carte cooking, live buffet stations, pantry cooking and catering or banquet service. When you need more than one zone, the Dual Zone Tabletop Cooktop / Wok or the Four Zone range may suit better. Maxwell Induction, a commercial kitchen equipment manufacturer in Chennai, supplies tabletop cooktops across India with a 12-month warranty.",
     ],
     faqs: [
       {
@@ -776,8 +776,6 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
       "Maxwell induction cooking mixer machine",
       "induction cooking mixer machine",
       "cooking mixer machine",
-      "Colino cooking mixer machine",
-      "Colino cooking mixer Maxwell",
       "commercial food processing equipment",
     ],
   },

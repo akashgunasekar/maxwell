@@ -84,7 +84,7 @@ export default function HomePage() {
                 <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
                   <div className="flex items-center gap-2 font-bold text-slate-900 text-sm">
                     <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
-                    <span>~90% Thermal Transfer</span>
+                    <span>Direct Pan Heating</span>
                   </div>
                   <p className="mt-1 text-slate-600 text-base leading-relaxed">
                     Direct electromagnetic energy eliminates surrounding radiant heat losses.
@@ -94,10 +94,10 @@ export default function HomePage() {
                 <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
                   <div className="flex items-center gap-2 font-bold text-slate-900 text-sm">
                     <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
-                    <span>60% Fuel Cost Reduction</span>
+                    <span>Operating Cost Assessment</span>
                   </div>
                   <p className="mt-1 text-slate-600 text-base leading-relaxed">
-                    Significantly lower ongoing operating expenses compared to commercial LPG cylinders.
+                    Compare measured electricity use and LPG consumption for the same batch using your local rates.
                   </p>
                 </div>
               </div>
@@ -183,7 +183,7 @@ export default function HomePage() {
           <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl mx-auto text-left sm:text-center">
             <div className="flex items-center justify-center gap-2.5 rounded-xl bg-white/5 border border-white/10 px-4 py-3 backdrop-blur-sm shadow-xs">
               <Zap className="h-4 w-4 text-sky-400 shrink-0" />
-              <span className="text-xs font-bold text-white uppercase tracking-wider">~90% Thermal Transfer</span>
+              <span className="text-xs font-bold text-white uppercase tracking-wider">Direct Pan Heating</span>
             </div>
             <div className="flex items-center justify-center gap-2.5 rounded-xl bg-white/5 border border-white/10 px-4 py-3 backdrop-blur-sm shadow-xs">
               <ShieldCheck className="h-4 w-4 text-emerald-400 shrink-0" />
