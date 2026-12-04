@@ -6,7 +6,6 @@ import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
   title: "Commercial Bulk Cooking Equipment",
-  brandSuffix: "Maxwell Induction",
   description:
     "Compare Maxwell commercial bulk cooking equipment for central kitchens and caterers, including induction boiling pans, tilting bratt pans, and multi-food steamers.",
   path: "/products/bulk-cooking",

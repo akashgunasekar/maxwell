@@ -22,10 +22,10 @@ import Industries from "@/components/Industries";
 import Services from "@/components/Services";
 import GroupBrands from "@/components/GroupBrands";
 import { SITE_CONFIG } from "@/data/site";
-import { buildPageMetadata, SITE_TITLE } from "@/lib/seo";
+import { buildPageMetadata, HOME_TITLE } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: SITE_TITLE,
+  title: HOME_TITLE,
   description:
     "Maxwell Induction is a leading commercial induction kitchen equipment manufacturer in Chennai, India. Energy-efficient induction cooktops, boiling pans, bratt pans, woks & steamers.",
   path: "/",

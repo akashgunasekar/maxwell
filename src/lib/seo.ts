@@ -6,7 +6,8 @@ export function absoluteUrl(path = "/"): string {
   return new URL(path, SITE_CONFIG.domain).toString();
 }
 
-export const SITE_TITLE = "Maxwell Induction | Commercial Kitchen Equipments";
+export const SITE_TITLE = "Commercial Induction Kitchen Equipment | Maxwellinduction";
+export const HOME_TITLE = `Best Quality ${SITE_TITLE}`;
 
 const DEFAULT_OG_IMAGE = {
   url: "/images/maxwell-kitchen-hero.jpg",
@@ -22,7 +23,6 @@ interface PageMetadataInput {
   /** Canonical path on the site, e.g. "/products". */
   path: string;
   keywords?: string[];
-  brandSuffix?: string;
   image?: { url: string; width?: number; height?: number; alt: string };
 }
 
@@ -36,10 +36,9 @@ export function buildPageMetadata({
   description,
   path,
   keywords,
-  brandSuffix = SITE_TITLE,
   image = DEFAULT_OG_IMAGE,
 }: PageMetadataInput): Metadata {
-  const title = pageTitle === SITE_TITLE ? SITE_TITLE : `${pageTitle} | ${brandSuffix}`;
+  const title = path === "/" ? pageTitle : `${pageTitle} | ${SITE_TITLE}`;
 
   return {
     title: { absolute: title },

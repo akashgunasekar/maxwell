@@ -58,7 +58,6 @@ export async function generateMetadata({
 
   return buildPageMetadata({
     title: seo.title.replace(/ \| Maxwell(?: Induction)?$/, ""),
-    brandSuffix: "Maxwell Induction",
     description: seo.description,
     path: `/products/${product.slug}`,
     keywords: [
