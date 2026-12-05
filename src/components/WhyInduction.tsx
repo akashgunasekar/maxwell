@@ -100,8 +100,8 @@ export default function WhyInduction({
         {showHeading && (
           <SectionHeading
             badge="Brochure-Documented Advantages"
-            title="Why Choose Commercial Induction Cooking?"
-            subtitle="Commercial induction replaces inefficient open flames with precision electromagnetic thermal transfer—creating a safer, cleaner, and radically cooler kitchen."
+            title="Benefits of Commercial Induction Cooking Equipment"
+            subtitle="Commercial induction heats compatible cookware directly, giving kitchen teams responsive heat control for simmering, frying and batch cooking."
           />
         )}
 

@@ -6,7 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_CONFIG.domain;
 
   const staticPages = [
-    "",
+    "/",
     "/about",
     "/products",
     "/products/bulk-cooking",

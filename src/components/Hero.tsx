@@ -32,9 +32,9 @@ const SERVICES = [
 ];
 
 const RANGES = [
-  { title: "Everyday Cooking", desc: "Flat ranges, frying pans & hot plates" },
-  { title: "Bulk Cooking", desc: "Bratt pans, boiling pans & steamers" },
-  { title: "Tabletop & Buffet", desc: "Countertop cooking & service" },
+  { title: "Everyday Induction Cooking", href: "#bulk-cooking", desc: "Flat ranges, frying pans & hot plates" },
+  { title: "Bulk Induction Cooking", href: "/products/bulk-cooking", desc: "Bratt pans, boiling pans & steamers" },
+  { title: "Tabletop Induction & Buffet", href: "#tabletop-buffet", desc: "Countertop cooking & service" },
 ];
 
 const SLIDE_INTERVAL_MS = 6000;
@@ -42,13 +42,16 @@ const SLIDE_INTERVAL_MS = 6000;
 export default function Hero() {
   const { openQuote } = useQuote();
   const [active, setActive] = useState(0);
+  const [firstSlideSettled, setFirstSlideSettled] = useState(false);
 
   useEffect(() => {
+    if (!firstSlideSettled) return;
+
     const timer = setInterval(() => {
       setActive((current) => (current + 1) % SLIDES.length);
     }, SLIDE_INTERVAL_MS);
     return () => clearInterval(timer);
-  }, []);
+  }, [firstSlideSettled]);
 
   return (
     <>
@@ -64,10 +67,10 @@ export default function Hero() {
                 Chennai <span className="mx-1 text-sky-200/60">/</span> Commercial Induction
               </p>
               <h1 className="mt-5 text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[3.4rem]">
-                Commercial Induction Kitchen Equipment
+                Commercial Induction Kitchen Equipment Manufacturer in India
               </h1>
               <p className="mt-6 max-w-md text-base leading-relaxed text-slate-200 sm:text-lg">
-                Maxwell Induction manufactures equipment for restaurants, hotels, and central kitchens.
+                Maxwell Induction manufactures energy-efficient commercial induction cooking equipment for hotels, restaurants, catering businesses and industrial kitchens. Discover professional induction stoves, cooktops, cooking ranges and customized kitchen solutions.
               </p>
               <div className="mt-10 flex flex-wrap items-center gap-4">
                 <button
@@ -81,7 +84,7 @@ export default function Hero() {
                   href="/products"
                   className="group inline-flex items-center justify-center gap-2 rounded-md bg-white px-6 py-3.5 text-sm font-bold text-brand-navy shadow-lg shadow-black/20 transition hover:bg-sky-50 active:scale-95"
                 >
-                  Explore Products
+                  Explore Induction Equipment
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </Link>
               </div>
@@ -90,7 +93,7 @@ export default function Hero() {
 
           {/* Right: image (crossfade) */}
           <div className="relative min-h-[280px] sm:min-h-[380px] lg:min-h-[520px]" aria-hidden="true">
-            {SLIDES.map((slide, i) => (
+            {(firstSlideSettled ? SLIDES : SLIDES.slice(0, 1)).map((slide, i) => (
               <div
                 key={slide.src}
                 className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
@@ -101,7 +104,12 @@ export default function Hero() {
                   src={slide.src}
                   alt={slide.alt}
                   fill
-                  priority={i === 0}
+                  preload={i === 0}
+                  onLoad={i === 0 ? () => setFirstSlideSettled(true) : undefined}
+                  onError={i === 0 ? () => {
+                    setFirstSlideSettled(true);
+                    setActive(1);
+                  } : undefined}
                   sizes="(min-width: 1024px) 50vw, 100vw"
                   className="object-cover object-center"
                 />
@@ -127,13 +135,13 @@ export default function Hero() {
       <section className="bg-white py-10" aria-labelledby="equipment-range-heading">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 id="equipment-range-heading" className="text-2xl font-extrabold text-brand-navy sm:text-3xl">
-            Explore the Equipment Range
+            Explore Our Commercial Induction Equipment Range
           </h2>
           <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
             {RANGES.map((r) => (
               <Link
                 key={r.title}
-                href="/products"
+                href={r.href}
                 className="group rounded-lg border border-transparent bg-sky-50 p-5 transition hover:-translate-y-0.5 hover:border-sky-200 hover:shadow-md"
               >
                 <h3 className="flex items-center justify-between text-base font-bold text-brand-navy">

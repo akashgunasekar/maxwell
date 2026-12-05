@@ -24,28 +24,17 @@ import GroupBrands from "@/components/GroupBrands";
 import { SITE_CONFIG } from "@/data/site";
 import { buildPageMetadata, HOME_TITLE } from "@/lib/seo";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: HOME_TITLE,
-  description:
-    "Maxwell Induction is a leading commercial induction kitchen equipment manufacturer in Chennai, India. Energy-efficient induction cooktops, boiling pans, bratt pans, woks & steamers.",
-  path: "/",
-  keywords: [
-    "commercial induction kitchen equipment manufacturer",
-    "best induction equipment",
-    "best induction equipment Maxwell",
-    "Maxwell commercial induction kitchen equipment",
-    "commercial induction kitchen equipment",
-    "commercial induction cooking equipment",
-    "industrial induction kitchen equipment",
-    "commercial kitchen equipment manufacturer",
-    "commercial kitchen equipment suppliers",
-    "commercial induction equipment in india",
-    "commercial induction equipment manufacturer in chennai",
-    "energy efficient induction cooking equipment",
-    "hotel kitchen induction equipment",
-    "restaurant kitchen equipment",
-  ],
-});
+export const metadata: Metadata = {
+  ...buildPageMetadata({
+    title: HOME_TITLE,
+    description:
+      "Maxwell Induction manufactures commercial induction stoves, cooktops and kitchen equipment in Chennai, India, for hotels, restaurants and industrial kitchens.",
+    path: "/",
+    socialDescription:
+      "Explore commercial induction cooking equipment engineered for hotels, restaurants and industrial kitchens by Maxwell Induction, India.",
+  }),
+  keywords: null,
+};
 
 export default function HomePage() {
   return (
@@ -71,13 +60,13 @@ export default function HomePage() {
                 About Maxwell Induction
               </span>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
-                Powering a Cleaner, Smarter Kitchen
+                Your Trusted Commercial Induction Equipment Manufacturer
               </h2>
               <p className="mt-4 text-base text-slate-600 leading-relaxed font-normal">
-                At Maxwell Induction, we believe in smarter technology for a better, sustainable future. Our commercial induction solutions help professional kitchens cook faster, save substantial energy, and create a safer, radically cooler work environment.
+                From Chennai, Maxwell Induction manufactures commercial induction kitchen equipment for hospitality, catering and industrial food production across India.
               </p>
               <p className="mt-3 text-slate-600 leading-relaxed font-normal text-base">
-                By replacing inefficient open fossil fuel flames with high-efficiency electromagnetic heat transfer, Maxwell equipment eliminates radiant heat spillover, eradicates toxic combustion gases, and provides instantaneous temperature repeatability across 20+ commercial models.
+                Our range covers individual cooking stations and bulk production. Select cooktops, wok ranges, boiling pans, bratt pans and steamers around your menu, batch volumes and available electrical supply.
               </p>
 
               <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -87,7 +76,7 @@ export default function HomePage() {
                     <span>Direct Pan Heating</span>
                   </div>
                   <p className="mt-1 text-slate-600 text-base leading-relaxed">
-                    Direct electromagnetic energy eliminates surrounding radiant heat losses.
+                    Induction transfers energy directly to compatible cookware.
                   </p>
                 </div>
 
@@ -119,7 +108,7 @@ export default function HomePage() {
                 <div className="relative aspect-4/3 w-full overflow-hidden rounded-xl bg-slate-100">
                   <Image
                     src="/images/cooking_equipment_range.jpg"
-                    alt="Maxwell Induction Commercial Kitchen Suite"
+                    alt="Maxwell Induction commercial cooking equipment range"
                     fill
                     className="object-cover"
                     sizes="(max-width: 1024px) 100vw, 50vw"
@@ -148,7 +137,7 @@ export default function HomePage() {
       <Services />
 
       {/* 9. MAXWELL GROUP INTEGRATION */}
-      <GroupBrands />
+      <GroupBrands title="Part of the Maxwell Group" />
 
       {/* 10. FINAL CONVERSION CTA - HIGHLIGHTED */}
       <section className="relative overflow-hidden py-20 lg:py-28 bg-gradient-to-br from-slate-950 via-sky-950 to-slate-900 text-white text-center border-y border-sky-500/20 shadow-2xl">
@@ -169,9 +158,9 @@ export default function HomePage() {
 
           {/* Prominent High-Contrast Heading */}
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight !text-white leading-tight drop-shadow-md">
-            Ready to Upgrade Your Commercial Kitchen to{" "}
+            Upgrade Your Commercial Kitchen with{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-cyan-200 to-white">
-              Induction?
+              Maxwell Induction
             </span>
           </h2>
 

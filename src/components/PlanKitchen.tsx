@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ClipboardCheck, PlugZap, Headset } from "lucide-react";
 
 const STEPS = [
@@ -21,11 +22,15 @@ export default function PlanKitchen() {
     <section className="bg-white py-14 lg:py-20" aria-labelledby="plan-kitchen-heading">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <h2 id="plan-kitchen-heading" className="text-3xl font-extrabold tracking-tight text-brand-navy sm:text-4xl">
-          Plan Your Induction Kitchen
+          Commercial Induction Kitchen Planning & Design
         </h2>
         <p className="mt-2 text-slate-600 text-base leading-relaxed">
-          Choose equipment around your menu, peak batch size and kitchen workflow.
+          Plan cooking stations around your menu, peak batch sizes, electrical load and kitchen workflow.
         </p>
+
+        <Link href="/services" className="mt-3 inline-block text-sm font-bold text-brand-blue hover:underline">
+          Explore commercial kitchen planning services
+        </Link>
 
         <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
           <figure className="flex flex-col rounded-xl bg-sky-50 p-4">

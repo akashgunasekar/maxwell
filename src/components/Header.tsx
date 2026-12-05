@@ -72,7 +72,8 @@ export default function Header() {
                 src="/brands/maxwell-induction.png"
                 alt="Maxwell Induction Logo"
                 fill
-                priority
+                sizes="(min-width: 640px) 192px, 176px"
+                loading="eager"
                 className="object-contain object-left"
               />
             </div>

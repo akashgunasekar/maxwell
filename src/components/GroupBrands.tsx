@@ -2,7 +2,7 @@ import React from "react";
 import Image from "next/image";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 
-export default function GroupBrands() {
+export default function GroupBrands({ title = "Part of Maxwell Group" }: { title?: string }) {
   const brands = [
     {
       name: "Vector Food Equipments",
@@ -62,7 +62,7 @@ export default function GroupBrands() {
             Corporate Ecosystem
           </span>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Part of Maxwell Group
+            {title}
           </h2>
           <p className="mt-3 text-slate-600 leading-relaxed text-base">
             Maxwell Group integrates three distinct commercial engineering brands delivering specialized foodservice infrastructure, precision induction systems, and heavy-duty food processing machinery.
@@ -82,7 +82,7 @@ export default function GroupBrands() {
                 <div className="relative h-12 w-full max-w-[200px] mb-5">
                   <Image
                     src={brand.logo}
-                    alt={`${brand.name} Logo`}
+                    alt=""
                     fill
                     sizes="200px"
                     className="object-contain object-left"

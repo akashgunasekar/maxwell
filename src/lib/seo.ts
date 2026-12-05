@@ -7,7 +7,7 @@ export function absoluteUrl(path = "/"): string {
 }
 
 export const SITE_TITLE = "Commercial Induction Kitchen Equipment | Maxwellinduction";
-export const HOME_TITLE = `Best Quality ${SITE_TITLE}`;
+export const HOME_TITLE = "Commercial Induction Equipment Manufacturer | Maxwell Induction";
 
 const DEFAULT_OG_IMAGE = {
   url: "/images/maxwell-kitchen-hero.jpg",
@@ -23,6 +23,7 @@ interface PageMetadataInput {
   /** Canonical path on the site, e.g. "/products". */
   path: string;
   keywords?: string[];
+  socialDescription?: string;
   image?: { url: string; width?: number; height?: number; alt: string };
 }
 
@@ -36,6 +37,7 @@ export function buildPageMetadata({
   description,
   path,
   keywords,
+  socialDescription = description,
   image = DEFAULT_OG_IMAGE,
 }: PageMetadataInput): Metadata {
   const title = path === "/" ? pageTitle : `${pageTitle} | ${SITE_TITLE}`;
@@ -47,7 +49,7 @@ export function buildPageMetadata({
     alternates: { canonical: path },
     openGraph: {
       title,
-      description,
+      description: socialDescription,
       url: path,
       siteName: SITE_CONFIG.name,
       locale: "en_IN",
@@ -57,7 +59,7 @@ export function buildPageMetadata({
     twitter: {
       card: "summary_large_image",
       title,
-      description,
+      description: socialDescription,
       images: [image.url],
     },
   };
@@ -91,7 +93,7 @@ export function organizationJsonLd() {
     "@type": "Organization",
     "@id": `${SITE_CONFIG.domain}/#organization`,
     name: SITE_CONFIG.name,
-    url: SITE_CONFIG.domain,
+    url: absoluteUrl(),
     logo: absoluteUrl("/brands/maxwell-induction.png"),
     description:
       "Chennai-based manufacturer of commercial induction kitchen equipment: boiling pans, bratt pans, hot plates, cooking mixers, steamers, woks, cooktops and heavy-duty induction ranges.",
@@ -132,7 +134,7 @@ export function websiteJsonLd() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": `${SITE_CONFIG.domain}/#website`,
-    url: SITE_CONFIG.domain,
+    url: absoluteUrl(),
     name: SITE_CONFIG.name,
     publisher: { "@id": `${SITE_CONFIG.domain}/#organization` },
     inLanguage: "en-IN",

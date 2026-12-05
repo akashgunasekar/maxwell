@@ -12,8 +12,8 @@ export default function Industries({ showHeading = true }: { showHeading?: boole
         {showHeading && (
           <SectionHeading
             badge="Serving a Wide Range of Industries"
-            title="Commercial Induction for Professional Kitchens"
-            subtitle="Engineered to meet the relentless duty cycles and stringent hygiene requirements of major hospitality, institutional, and transport food production sectors."
+            title="Commercial Induction Equipment for Hotels, Restaurants & Industrial Kitchens"
+            subtitle="Equip restaurant cooklines, catering kitchens and central production units for the dishes and batch volumes they handle each day."
           />
         )}
 

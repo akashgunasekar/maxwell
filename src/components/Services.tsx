@@ -65,8 +65,8 @@ export default function Services({ showHeading = true }: { showHeading?: boolean
         {showHeading && (
           <SectionHeading
             badge="Pan-India Service Support"
-            title="Comprehensive Services & Technical Backing"
-            subtitle="Commercial kitchens operate on zero-downtime schedules. Maxwell Induction backs every piece of equipment with comprehensive technical support and genuine spares."
+            title="Commercial Induction Equipment Services & Technical Support"
+            subtitle="Maxwell Induction supports kitchen teams across India with installation, commissioning, technical assistance and spare parts."
           />
         )}
 
@@ -105,9 +105,9 @@ export default function Services({ showHeading = true }: { showHeading?: boolean
             <span className="text-xs font-bold uppercase tracking-wider text-sky-800">
               Need Technical Assistance or Spares?
             </span>
-            <h4 className="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">
+            <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">
               Connect With Maxwell Induction Technical Desk
-            </h4>
+            </h3>
             <p className="text-slate-600 mt-1 text-base leading-relaxed">
               Direct factory support for new equipment commissioning, electrical specifications, and warranty requests.
             </p>
