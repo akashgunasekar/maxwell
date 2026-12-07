@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Phone, Mail, MapPin, Globe, ShieldCheck, ArrowUpRight } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site";
+import CookieConsent from "./CookieConsent";
 import { CATEGORIES } from "@/data/categories";
 
 export default function Footer() {
@@ -148,6 +149,7 @@ export default function Footer() {
               <p className="text-slate-600 mt-0.5 text-base leading-relaxed">
                 Integrated Commercial Kitchen & Food Processing Engineering
               </p>
+              <CookieConsent />
             </div>
             <div className="flex flex-wrap items-center gap-6">
               {SITE_CONFIG.groupBrands.map((brand) => (

@@ -7,10 +7,23 @@ import BrochureButton from "@/components/BrochureButton";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import QuoteModal from "@/components/QuoteModal";
 import JsonLd from "@/components/JsonLd";
-import Analytics from "@/components/Analytics";
 import { QuoteProvider } from "@/context/QuoteContext";
 import { SITE_CONFIG } from "@/data/site";
 import { organizationJsonLd, SITE_TITLE, websiteJsonLd } from "@/lib/seo";
+
+const consentDefaults = `
+window['ga-disable-G-64S1PB4T03'] = true;
+window.dataLayer = window.dataLayer || [];
+(function () {
+  function queueConsent() { window.dataLayer.push(arguments); }
+  queueConsent('consent', 'default', {
+    ad_storage: 'denied',
+    analytics_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied'
+  });
+})();
+`;
 
 const barlow = Barlow({
   variable: "--font-barlow",
@@ -118,6 +131,7 @@ export default function RootLayout({
       className={`${barlow.variable} ${barlowCondensed.variable} bg-white text-slate-900 scroll-smooth`}
     >
       <head>
+        <script id="google-consent-defaults" dangerouslySetInnerHTML={{ __html: consentDefaults }} />
         {/* Organization + WebSite structured data */}
         <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
         {/* Maxwell CRM Embed Script */}
@@ -139,7 +153,6 @@ export default function RootLayout({
           <WhatsAppButton />
           <QuoteModal />
         </QuoteProvider>
-        <Analytics />
       </body>
     </html>
   );
